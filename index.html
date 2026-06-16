@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rishita Agarwal — Digital Marketing & Recruitment Portfolio</title>
+<meta name="description" content="Personal portfolio of Rishita Agarwal, a 2025 Mass Media graduate working in digital marketing and recruitment coordination. Campaigns, placements, and the story so far." />
+
+<!-- ============ FONTS ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ====================================================================
+   DESIGN TOKENS
+   Palette: deep navy base, electric-blue accents, soft cyan glow
+   Type: Space Grotesk (display) + Inter (body)
+   ==================================================================== */
+:root{
+  --navy-950:#070d20;
+  --navy-900:#0a1128;
+  --navy-850:#0c1530;
+  --navy-800:#0d1b3e;
+  --navy-700:#122452;
+  --line:rgba(120,160,255,.14);
+  --line-strong:rgba(120,160,255,.28);
+
+  --blue:#2e7dff;
+  --blue-bright:#4da3ff;
+  --cyan:#67e8f9;
+  --glow:rgba(46,125,255,.55);
+
+  --ink:#eaf0ff;
+  --ink-soft:#aab6d6;
+  --ink-dim:#7c89ad;
+
+  --maxw:1120px;
+  --r-lg:22px;
+  --r-md:16px;
+  --r-sm:12px;
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--navy-900);
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--blue);color:#fff}
+
+/* Ambient page background: layered radial glows + faint grid */
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(60vw 60vw at 78% -8%, rgba(46,125,255,.20), transparent 60%),
+    radial-gradient(50vw 50vw at 0% 18%, rgba(103,232,249,.10), transparent 55%),
+    radial-gradient(70vw 60vw at 50% 120%, rgba(46,125,255,.14), transparent 60%),
+    var(--navy-900);
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;z-index:-1;opacity:.5;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+          mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+}
+
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:24px;width:100%}
+
+/* ====================================================================
+   NAVBAR
+   ==================================================================== */
+.nav{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  background:rgba(8,13,30,.62);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+.nav.scrolled{border-bottom:1px solid var(--line);background:rgba(8,13,30,.86)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:'Space Grotesk';font-weight:700;font-size:1.15rem;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 14px 2px var(--glow)}
+.brand b{background:linear-gradient(90deg,var(--blue-bright),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{
+  font-size:.9rem;font-weight:500;color:var(--ink-soft);
+  padding:9px 14px;border-radius:999px;position:relative;transition:color .25s;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:#fff}
+.nav-links a.active::before{
+  content:"";position:absolute;inset:0;border-radius:999px;
+  background:rgba(46,125,255,.16);border:1px solid var(--line-strong);z-index:-1;
+}
+.nav-cta{
+  font-size:.9rem;font-weight:600;color:#04122e !important;
+  background:linear-gradient(90deg,var(--blue-bright),var(--cyan));
+  padding:10px 18px !important;border-radius:999px;
+  box-shadow:0 6px 22px -6px var(--glow);transition:transform .2s,box-shadow .2s;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 10px 28px -6px var(--glow)}
+.nav-cta::before{display:none !important}
+
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ====================================================================
+   SECTION SCAFFOLD
+   ==================================================================== */
+section{padding:104px 0;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:'Space Grotesk';font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--blue-bright);margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--blue),transparent)}
+.s-title{font-family:'Space Grotesk';font-weight:700;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.08;letter-spacing:-.02em}
+.s-intro{color:var(--ink-soft);max-width:60ch;margin-top:16px;font-size:1.02rem}
+
+/* ====================================================================
+   HERO
+   ==================================================================== */
+.hero{padding:clamp(60px,11vh,120px) 0 96px;min-height:calc(100vh - 72px);display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;width:100%}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:500;color:var(--ink-soft);
+  border:1px solid var(--line-strong);background:rgba(46,125,255,.07);
+  padding:7px 14px;border-radius:999px;margin-bottom:26px;
+}
+.hero-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(103,232,249,.7);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(103,232,249,.55)}70%{box-shadow:0 0 0 9px rgba(103,232,249,0)}100%{box-shadow:0 0 0 0 rgba(103,232,249,0)}}
+
+.hero h1{font-family:'Space Grotesk';font-weight:700;font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98;letter-spacing:-.03em}
+.hero h1 .grad{background:linear-gradient(100deg,var(--blue-bright) 10%,var(--cyan) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.hero h1 .grad::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.10em;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:2px;transform:scaleX(0);transform-origin:left;animation:underline 1s var(--ease) .55s forwards}
+@keyframes underline{to{transform:scaleX(1)}}
+.hero .role{font-family:'Space Grotesk';font-weight:500;font-size:clamp(1rem,2.4vw,1.3rem);color:var(--ink);margin-top:22px}
+.hero .blurb{color:var(--ink-soft);font-size:1.05rem;margin-top:18px;max-width:50ch}
+.hero .loc{display:inline-flex;align-items:center;gap:8px;color:var(--ink-dim);font-size:.92rem;margin-top:20px}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{
+  font-family:'Space Grotesk';font-weight:600;font-size:.96rem;
+  padding:14px 26px;border-radius:999px;cursor:pointer;border:1px solid transparent;
+  transition:transform .2s var(--ease),box-shadow .2s,background .25s,border-color .25s;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.btn-primary{color:#04122e;background:linear-gradient(95deg,var(--blue-bright),var(--cyan));box-shadow:0 12px 30px -10px var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px -10px var(--glow)}
+.btn-ghost{color:var(--ink);border-color:var(--line-strong);background:rgba(120,160,255,.05)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--blue);background:rgba(46,125,255,.12)}
+
+/* Portrait */
+.portrait-wrap{position:relative;justify-self:center;width:min(380px,80vw)}
+.portrait-wrap::before{
+  content:"";position:absolute;inset:-3px;border-radius:28px;
+  background:conic-gradient(from 140deg,var(--blue),var(--cyan),var(--blue-bright),var(--blue));
+  filter:blur(0px);opacity:.9;z-index:0;
+  animation:spin 14s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait{
+  position:relative;z-index:1;border-radius:25px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:0 30px 80px -28px rgba(0,0,0,.8), 0 0 60px -18px var(--glow);
+  background:var(--navy-800);aspect-ratio:1/1;
+}
+.portrait img{width:100%;height:100%;object-fit:cover}
+/* graceful fallback if profile.jpg is missing */
+.portrait .fallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk';font-weight:700;font-size:4rem;color:var(--blue-bright);
+  background:radial-gradient(circle at 50% 38%,rgba(46,125,255,.35),var(--navy-800));
+}
+.badge-float{
+  position:absolute;z-index:2;background:rgba(8,13,30,.82);backdrop-filter:blur(8px);
+  border:1px solid var(--line-strong);border-radius:14px;padding:12px 16px;
+  box-shadow:0 14px 36px -14px rgba(0,0,0,.8);
+}
+.badge-float .n{font-family:'Space Grotesk';font-weight:700;font-size:1.02rem;color:#fff;line-height:1;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.badge-float .l{font-size:.7rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.badge-1{bottom:18px;left:-26px}
+.badge-2{top:24px;right:-22px}
+
+/* Hero stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px;border-top:1px solid var(--line);padding-top:34px}
+.stat .n{font-family:'Space Grotesk';font-weight:700;font-size:clamp(1.7rem,3.6vw,2.4rem);background:linear-gradient(90deg,#fff,var(--blue-bright));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.stat .l{color:var(--ink-soft);font-size:.86rem;margin-top:8px}
+
+/* ====================================================================
+   ABOUT
+   ==================================================================== */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start;margin-top:48px}
+.about-card{
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;
+  background:linear-gradient(180deg,rgba(120,160,255,.05),rgba(120,160,255,.01));
+}
+.about-lead{font-family:'Space Grotesk';font-weight:500;font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.4;color:var(--ink)}
+.about-lead b{color:var(--blue-bright);font-weight:600}
+.about-body{color:var(--ink-soft);margin-top:22px;font-size:1.03rem}
+.about-body p+p{margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.chip{font-size:.82rem;font-weight:500;color:var(--ink);background:rgba(46,125,255,.1);border:1px solid var(--line-strong);padding:7px 13px;border-radius:999px}
+
+/* ====================================================================
+   EXPERIENCE TIMELINE
+   ==================================================================== */
+.timeline{margin-top:54px;position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),rgba(46,125,255,.1))}
+.tl-item{position:relative;padding-bottom:46px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-33px;top:5px;width:16px;height:16px;border-radius:50%;
+  background:var(--navy-900);border:2px solid var(--blue-bright);box-shadow:0 0 0 4px rgba(46,125,255,.12);
+}
+.tl-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.tl-role{font-family:'Space Grotesk';font-weight:600;font-size:1.22rem;color:#fff}
+.tl-co{color:var(--blue-bright);font-weight:500}
+.tl-date{font-family:'Space Grotesk';font-size:.8rem;letter-spacing:.06em;color:var(--ink-dim);white-space:nowrap;border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.tl-list{list-style:none;margin-top:16px;display:grid;gap:11px}
+.tl-list li{position:relative;padding-left:24px;color:var(--ink-soft);font-size:.98rem}
+.tl-list li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+.tl-list b{color:var(--ink);font-weight:600}
+
+/* ====================================================================
+   EDUCATION
+   ==================================================================== */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px}
+.edu-card{
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(120,160,255,.05),rgba(120,160,255,.01));
+  transition:transform .3s var(--ease),border-color .3s;
+}
+.edu-card:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.edu-card .yr{font-family:'Space Grotesk';font-size:.78rem;letter-spacing:.1em;color:var(--blue-bright);text-transform:uppercase}
+.edu-card h3{font-family:'Space Grotesk';font-weight:600;font-size:1.2rem;margin:10px 0 4px}
+.edu-card .place{color:var(--ink-soft);font-size:.96rem}
+.edu-score{display:flex;align-items:baseline;gap:8px;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.edu-score .big{font-family:'Space Grotesk';font-weight:700;font-size:2rem;background:linear-gradient(90deg,#fff,var(--blue-bright));-webkit-background-clip:text;background-clip:text;color:transparent}
+.edu-score .cap{color:var(--ink-dim);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+
+/* ====================================================================
+   SKILLS & ACHIEVEMENTS
+   ==================================================================== */
+.sk-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;margin-top:48px;align-items:start}
+.sk-block h3{font-family:'Space Grotesk';font-weight:600;font-size:1.05rem;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sk-block h3 .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(46,125,255,.14);border:1px solid var(--line-strong);font-size:1rem}
+.skill-set+.skill-set{margin-top:24px}
+.skill-set .cat{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{
+  font-size:.88rem;font-weight:500;color:var(--ink);
+  background:linear-gradient(180deg,rgba(46,125,255,.16),rgba(46,125,255,.06));
+  border:1px solid var(--line-strong);padding:8px 15px;border-radius:10px;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.pill:hover{transform:translateY(-2px);border-color:var(--blue-bright);background:rgba(46,125,255,.22)}
+
+.ach-list{display:grid;gap:12px}
+.ach{
+  display:flex;gap:16px;align-items:flex-start;
+  border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;
+  background:rgba(120,160,255,.03);transition:transform .25s var(--ease),border-color .25s;
+}
+.ach:hover{transform:translateX(4px);border-color:var(--line-strong)}
+.ach .em{font-size:1.5rem;line-height:1;flex-shrink:0;filter:saturate(1.1)}
+.ach .t{font-family:'Space Grotesk';font-weight:600;color:#fff;font-size:1rem}
+.ach .d{color:var(--ink-soft);font-size:.92rem;margin-top:3px}
+
+/* ====================================================================
+   HOBBIES
+   ==================================================================== */
+.hob-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:48px}
+.hob{
+  position:relative;overflow:hidden;border-radius:var(--r-lg);padding:26px 24px;min-height:170px;
+  border:1px solid var(--line);
+  background:linear-gradient(155deg,rgba(46,125,255,.14),rgba(120,160,255,.02));
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;
+}
+.hob:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 24px 50px -22px var(--glow)}
+.hob .em{font-size:2.2rem;line-height:1}
+.hob .glowdot{position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);opacity:.6;transition:opacity .35s}
+.hob:hover .glowdot{opacity:1}
+.hob h4{font-family:'Space Grotesk';font-weight:600;font-size:1.15rem;color:#fff}
+.hob p{color:var(--ink-soft);font-size:.88rem;margin-top:4px}
+
+/* ====================================================================
+   VOLUNTEERING
+   ==================================================================== */
+.volunteer{
+  margin-top:8px;border-radius:var(--r-lg);padding:clamp(28px,5vw,46px);
+  border:1px solid var(--line-strong);position:relative;overflow:hidden;
+  background:
+    radial-gradient(40vw 40vw at 100% 0,rgba(103,232,249,.16),transparent 60%),
+    linear-gradient(120deg,rgba(46,125,255,.16),rgba(120,160,255,.02));
+}
+.volunteer .vlabel{font-family:'Space Grotesk';font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;color:var(--cyan)}
+.volunteer h3{font-family:'Space Grotesk';font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);margin:12px 0 14px;line-height:1.12}
+.volunteer p{color:var(--ink-soft);max-width:62ch;font-size:1.04rem}
+
+/* ====================================================================
+   CONTACT
+   ==================================================================== */
+.contact{text-align:center}
+.contact .s-title{margin-bottom:14px}
+.contact .lead{color:var(--ink-soft);max-width:54ch;margin:0 auto 40px;font-size:1.08rem}
+.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:760px;margin:0 auto}
+.cc{
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 22px;
+  background:linear-gradient(180deg,rgba(120,160,255,.05),rgba(120,160,255,.01));
+  transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;display:block;
+}
+.cc:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 22px 46px -22px var(--glow)}
+.cc .ic{width:50px;height:50px;border-radius:14px;margin:0 auto 16px;display:grid;place-items:center;font-size:1.4rem;background:rgba(46,125,255,.16);border:1px solid var(--line-strong)}
+.cc .k{font-family:'Space Grotesk';font-weight:600;color:#fff;font-size:1rem}
+.cc .v{color:var(--ink-soft);font-size:.86rem;margin-top:5px;word-break:break-word}
+
+/* ====================================================================
+   FOOTER
+   ==================================================================== */
+.footer{border-top:1px solid var(--line);padding:40px 0 56px;text-align:center}
+.footer .fbrand{font-family:'Space Grotesk';font-weight:700;font-size:1.05rem}
+.footer .fbrand b{background:linear-gradient(90deg,var(--blue-bright),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.footer p{color:var(--ink-dim);font-size:.86rem;margin-top:8px}
+.footer .made{margin-top:6px;color:var(--ink-dim);font-size:.8rem}
+
+/* ====================================================================
+   SCROLL REVEAL
+   ==================================================================== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+.reveal.d4{transition-delay:.32s}
+
+/* ====================================================================
+   RESPONSIVE
+   ==================================================================== */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:48px;text-align:center}
+  .hero-tag,.cta-row{justify-content:center}
+  .hero .blurb{margin-inline:auto}
+  .portrait-wrap{order:-1;width:min(300px,72vw)}
+  .badge-1{left:-10px}.badge-2{right:-8px}
+  .about-grid,.sk-grid{grid-template-columns:1fr;gap:34px}
+  .edu-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  section{padding:78px 0}
+  .nav-links{
+    position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:6px;align-items:stretch;
+    background:rgba(8,13,30,.97);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);padding:18px 24px 26px;
+    transform:translateY(-130%);transition:transform .4s var(--ease);
+  }
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{padding:13px 16px;border-radius:12px;font-size:1rem}
+  .nav-links a.active::before{border-radius:12px}
+  .nav-cta{text-align:center;margin-top:6px}
+  .burger{display:flex}
+  .stats{grid-template-columns:1fr 1fr;gap:22px}
+  .contact-cards{grid-template-columns:1fr}
+  .tl-date{font-size:.74rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .portrait-wrap::before{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#home" class="brand"><span class="dot"></span>Rishita&nbsp;<b>Agarwal</b></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#hobbies">Interests</a></li>
+        <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-tag reveal"><span class="pulse"></span>Open to marketing &amp; coordination roles</span>
+        <h1 class="reveal d1">Hi, I'm <span class="grad">Rishita</span><br>I build campaigns &amp; connect people.</h1>
+        <p class="role reveal d2">Mass Media graduate '25 — Digital Marketing &amp; Recruitment Coordination</p>
+        <p class="blurb reveal d2">I run performance-driven campaigns and coordinate end-to-end placements — pairing creative content with the numbers behind it.</p>
+        <p class="loc reveal d3">📍 Jaipur, India</p>
+        <div class="cta-row reveal d3">
+          <a href="#experience" class="btn btn-primary">View my work →</a>
+          <a href="#contact" class="btn btn-ghost">Let's connect</a>
+        </div>
+      </div>
+
+      <!-- IMPORTANT: drop your photo into this same folder, named exactly  profile.jpg
+           (a JPG of about 1000x1000 works best). If it's missing, the initials show instead. -->
+      <div class="portrait-wrap reveal d2">
+        <div class="portrait">
+          <div class="fallback">RA</div>
+          <img src="profile.jpg" alt="Portrait of Rishita Agarwal"
+               onload="this.previousElementSibling.style.display='none'"
+               onerror="this.style.display='none'">
+        </div>
+        <div class="badge-float badge-1">
+          <div class="n">💃 Dancer</div><div class="l">Bharatnatyam</div>
+        </div>
+        <div class="badge-float badge-2">
+          <div class="n">🏀 Captain</div><div class="l">Basketball</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature: real metrics from her experience -->
+    <div class="stats reveal d4">
+      <div class="stat"><div class="n">25+</div><div class="l">Recruiting companies coordinated</div></div>
+      <div class="stat"><div class="n">40–50%</div><div class="l">Lift in campaign engagement</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">Brands run on Meta Ads</div></div>
+      <div class="stat"><div class="n">2×</div><div class="l">Years as elected house captain</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow reveal">About me</span>
+    <h2 class="s-title reveal d1">The short version of my story</h2>
+    <div class="about-grid">
+      <div class="about-card reveal d1">
+        <p class="about-lead">A <b>Mass Media graduate</b> who's equal parts <b>creative</b> and <b>analytical</b> — happiest where storytelling meets a spreadsheet.</p>
+        <div class="chips">
+          <span class="chip">Digital marketing</span>
+          <span class="chip">Recruitment coordination</span>
+          <span class="chip">Content creation</span>
+          <span class="chip">Data analysis</span>
+          <span class="chip">Stakeholder management</span>
+        </div>
+      </div>
+      <div class="about-body reveal d2">
+        <p>I'm a motivated Mass Media graduate (2025) with a strong interest in digital marketing and recruitment coordination. Over the past couple of years I've managed end-to-end placement processes and run performance-driven campaigns that measurably improve engagement and deliver results.</p>
+        <p>My toolkit blends content creation, data analysis, and stakeholder coordination — and I genuinely enjoy the learning curve of every new project. Whether I'm mapping candidate profiles to hiring needs or fine-tuning ad spend, I care most about contributing to the team and getting things over the line.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="wrap">
+    <span class="eyebrow reveal">Experience</span>
+    <h2 class="s-title reveal d1">Where I've been working</h2>
+    <p class="s-intro reveal d1">Three roles across recruitment, performance marketing, and content — each one taught me something new about people and numbers.</p>
+
+    <div class="timeline">
+      <article class="tl-item reveal">
+        <div class="tl-head">
+          <div class="tl-role">Placement Coordinator <span class="tl-co">· KC College, Mumbai</span></div>
+          <span class="tl-date">Jun 2024 – Apr 2025</span>
+        </div>
+        <ul class="tl-list">
+          <li>Liaised between the placement cell and <b>25+ recruiting companies</b>, managing end-to-end recruitment.</li>
+          <li>Streamlined shortlisting by mapping profiles to HR requirements, ensuring a seamless hiring process.</li>
+          <li>Demonstrated crisis management and negotiation while handling schedules during placement weeks.</li>
+        </ul>
+      </article>
+
+      <article class="tl-item reveal d1">
+        <div class="tl-head">
+          <div class="tl-role">Marketing Intern <span class="tl-co">· PK Digitals</span></div>
+          <span class="tl-date">Mar 2023 – Aug 2023</span>
+        </div>
+        <ul class="tl-list">
+          <li>Executed Meta ad campaigns for <b>3 quick-commerce brands</b>, achieving a <b>40–50% increase in engagement</b>.</li>
+          <li>Used audience segmentation to optimize ad spend and analyzed weekly metrics to improve ROI.</li>
+          <li>Collaborated with the creative team to design high-impact visuals and copy aligned with brand identity.</li>
+        </ul>
+      </article>
+
+      <article class="tl-item reveal d2">
+        <div class="tl-head">
+          <div class="tl-role">Video Editing &amp; Social Media Intern <span class="tl-co">· Good Trips</span></div>
+          <span class="tl-date">Nov 2022 – Feb 2023</span>
+        </div>
+        <ul class="tl-list">
+          <li>Edited high-retention travel Reels, significantly boosting organic reach on Instagram.</li>
+          <li>Managed the content calendar and community, helping build an online presence for a travel startup.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education">
+  <div class="wrap">
+    <span class="eyebrow reveal">Education</span>
+    <h2 class="s-title reveal d1">My academic foundation</h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal d1">
+        <div class="yr">Graduated April 2025</div>
+        <h3>B.A. in Mass Media &amp; Communication (BMM)</h3>
+        <div class="place">KC College, Mumbai</div>
+        <div class="edu-score"><span class="big">8.68</span><span class="cap">CGPA</span></div>
+      </div>
+      <div class="edu-card reveal d2">
+        <div class="yr">Class XII · 2021</div>
+        <h3>Senior Secondary</h3>
+        <div class="place">Rajasthan Board</div>
+        <div class="edu-score"><span class="big">94.5%</span><span class="cap">Percentage</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS & ACHIEVEMENTS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <span class="eyebrow reveal">Skills &amp; achievements</span>
+    <h2 class="s-title reveal d1">What I'm good at — and proud of</h2>
+    <div class="sk-grid">
+      <div class="sk-block reveal d1">
+        <h3><span class="ic">⚡</span>Skills &amp; tools</h3>
+        <div class="skill-set">
+          <div class="cat">Digital marketing</div>
+          <div class="pills">
+            <span class="pill">Social Media Strategy</span>
+            <span class="pill">Meta Ads Manager</span>
+            <span class="pill">Audience Targeting</span>
+          </div>
+        </div>
+        <div class="skill-set">
+          <div class="cat">Tools</div>
+          <div class="pills">
+            <span class="pill">Canva</span>
+          </div>
+        </div>
+        <div class="skill-set">
+          <div class="cat">Ways of working</div>
+          <div class="pills">
+            <span class="pill">Data Analysis</span>
+            <span class="pill">Content Creation</span>
+            <span class="pill">Stakeholder Coordination</span>
+            <span class="pill">Negotiation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sk-block reveal d2">
+        <h3><span class="ic">🏆</span>Leadership &amp; awards</h3>
+        <div class="ach-list">
+          <div class="ach"><span class="em">🥉</span><div><div class="t">National Quiz — 3rd Position</div><div class="d">Secured third place at a National Level Quiz Competition.</div></div></div>
+          <div class="ach"><span class="em">🎓</span><div><div class="t">Cultural &amp; House Captain</div><div class="d">Elected to lead the school cultural committee and student house for two consecutive years; organized large-scale annual fests.</div></div></div>
+          <div class="ach"><span class="em">🏀</span><div><div class="t">Basketball Team Captain</div><div class="d">Led the team with strategic planning and on-court leadership.</div></div></div>
+          <div class="ach"><span class="em">💃</span><div><div class="t">Award-winning Bharatnatyam Dancer</div><div class="d">Recognized for classical dance performance and discipline.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOBBIES ============ -->
+<section id="hobbies">
+  <div class="wrap">
+    <span class="eyebrow reveal">Beyond work</span>
+    <h2 class="s-title reveal d1">Things I love doing</h2>
+    <div class="hob-grid">
+      <div class="hob reveal"><span class="glowdot"></span><span class="em">💃</span><div><h4>Bharatnatyam</h4><p>Classical dance — rhythm, discipline, expression.</p></div></div>
+      <div class="hob reveal d1"><span class="glowdot"></span><span class="em">🏀</span><div><h4>Basketball</h4><p>Team strategy and a competitive streak.</p></div></div>
+      <div class="hob reveal d2"><span class="glowdot"></span><span class="em">🧠</span><div><h4>Quizzing</h4><p>Trivia, fast recall, and a little adrenaline.</p></div></div>
+      <div class="hob reveal d3"><span class="glowdot"></span><span class="em">🎬</span><div><h4>Content creation</h4><p>Editing reels and shaping a story frame by frame.</p></div></div>
+      <div class="hob reveal d4"><span class="glowdot"></span><span class="em">✈️</span><div><h4>Travel</h4><p>New places, new perspectives, new content.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOLUNTEERING ============ -->
+<section id="volunteering">
+  <div class="wrap">
+    <div class="volunteer reveal">
+      <div class="vlabel">Volunteering</div>
+      <h3>Robin Hood Army 🍱</h3>
+      <p>An active volunteer in food distribution drives and literacy sessions for underprivileged children — work that keeps me grounded and reminds me why community matters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="justify-content:center">Contact</span>
+    <h2 class="s-title reveal d1">Let's build something together</h2>
+    <p class="lead reveal d1">Whether it's a marketing role, a coordination project, or just a good conversation — I'd love to hear from you.</p>
+    <div class="contact-cards">
+      <a class="cc reveal d1" href="mailto:Rishitaagarwal1998@gmail.com">
+        <div class="ic">✉️</div><div class="k">Email</div><div class="v">Rishitaagarwal1998@gmail.com</div>
+      </a>
+      <a class="cc reveal d2" href="https://linkedin.com/in/rishita-agarwal193" target="_blank" rel="noopener noreferrer">
+        <div class="ic">in</div><div class="k">LinkedIn</div><div class="v">/in/rishita-agarwal193</div>
+      </a>
+      <a class="cc reveal d3" href="tel:+917568496058">
+        <div class="ic">📞</div><div class="k">Phone</div><div class="v">+91 75684 96058</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="fbrand">Rishita <b>Agarwal</b></div>
+    <p>Digital Marketing &amp; Recruitment Coordination · Jaipur, India</p>
+    <p class="made">© <span id="yr"></span> Rishita Agarwal. Built with curiosity.</p>
+  </div>
+</footer>
+
+<script>
+/* ============ FOOTER YEAR ============ */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ============ MOBILE MENU ============ */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+/* close menu after tapping a link */
+navLinks.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  })
+);
+
+/* ============ NAVBAR SHADOW ON SCROLL ============ */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* ============ SCROLL REVEAL ============ */
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  revealEls.forEach(el => io.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('in'));
+}
+
+/* ============ ACTIVE NAV LINK (scroll spy) ============ */
+const sections = ['about','experience','education','skills','hobbies','contact']
+  .map(id => document.getElementById(id)).filter(Boolean);
+const linkFor = {};
+document.querySelectorAll('.nav-links a').forEach(a => {
+  const id = a.getAttribute('href').slice(1);
+  linkFor[id] = a;
+});
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      const id = e.target.id;
+      if (e.isIntersecting && linkFor[id]) {
+        Object.values(linkFor).forEach(l => l.classList.remove('active'));
+        linkFor[id].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s => spy.observe(s));
+}
+</script>
+</body>
+</html>
